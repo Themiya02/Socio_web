@@ -107,9 +107,16 @@ export default function OrderSummary({
         </Button>
 
         <p className="text-[11px] text-center text-slate-500">
-          Taxes and{" "}
-          <span className="text-blue-600">shipping</span> calculated at checkout
-        </p>
+  Taxes and{" "}
+  <Link
+    to="/shipping"
+    onClick={() => window.scrollTo(0, 0)}
+    className="text-blue-600 hover:underline font-medium"
+  >
+    shipping
+  </Link>{" "}
+  calculated at checkout
+</p>
       </div>
     </div>
   );

@@ -8,6 +8,7 @@ import ShopPage from "./pages/ShopPage";
 import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
 import TermsPage from "./pages/TermsPage";
+import ShippingPage from "./pages/ShippingPage";
 
 
 function AppRoutes() {
@@ -15,6 +16,7 @@ function AppRoutes() {
 
   return (
     <Routes>
+      <Route path="/shipping" element={<ShippingPage />} />
       <Route path="/terms" element={<TermsPage />} />
       <Route path="/contact" element={<ContactPage />} />
       <Route path="/about" element={<AboutPage />} />
