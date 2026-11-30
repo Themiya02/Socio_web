@@ -228,9 +228,14 @@ export default function Footer() {
             <a href="#" className="hover:text-white transition-colors">
               Privacy
             </a>
-            <a href="#" className="hover:text-white transition-colors">
-              Terms
-            </a>
+            <Link
+    to="/terms"
+    onClick={() => window.scrollTo(0, 0)}
+    className="hover:text-white transition-colors"
+  >
+    Terms
+  </Link>
+            
             <a href="#" className="hover:text-white transition-colors">
               Cookies
             </a>

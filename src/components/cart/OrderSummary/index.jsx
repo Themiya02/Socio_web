@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import Button from "../../common/Button";
+import { Link } from "react-router-dom";
 
 export default function OrderSummary({
   subtotal,
@@ -79,9 +80,13 @@ export default function OrderSummary({
           />
           <span className="text-[11px] sm:text-xs text-slate-600 leading-snug">
             I agree with the{" "}
-            <a href="#footer" className="text-blue-600 hover:underline">
-              terms and conditions
-            </a>
+            <Link
+  to="/terms"
+  onClick={() => window.scrollTo(0, 0)}
+  className="text-blue-600 hover:underline"
+>
+  terms and conditions
+</Link>
           </span>
         </label>
 
