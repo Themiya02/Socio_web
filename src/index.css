@@ -3,6 +3,8 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Koulen", sans-serif;
+  --font-lacquer: "Lacquer", cursive;
+
 }
 
 /* Manual Dark Mode toggle */
