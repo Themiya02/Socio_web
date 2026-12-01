@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { SlidersHorizontal, ShoppingBag } from "lucide-react";
 import TopBanner from "../../components/layout/TopBanner";
 import AuthNavbar from "../../components/layout/AuthNavbar";
@@ -28,6 +28,7 @@ const FREE_DELIVERY_THRESHOLD = 15000;
 const STANDARD_SHIPPING_FEE = 350;
 
 export default function CartPage() {
+  const navigate = useNavigate();
   const [cartItems, setCartItems] = useState(INITIAL_CART_ITEMS);
   const [filters, setFilters] = useState(DEFAULT_FILTERS);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
@@ -107,13 +108,14 @@ export default function CartPage() {
   const total = Math.max(0, subtotal + shipping - discount);
 
   const handleCheckout = () => {
-    console.log("Proceeding to checkout:", {
-      cartItems,
-      orderNote,
-      appliedPromo,
-      total,
+    navigate("/checkout", {
+      state: {
+        cartItems,
+        orderNote,
+        appliedPromo,
+      },
     });
-    alert(`Order ready! Total: Rs. ${total.toLocaleString()}`);
+    window.scrollTo(0, 0);
   };
 
   return (
