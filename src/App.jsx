@@ -12,6 +12,7 @@ import ShippingPage from "./pages/ShippingPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import ProductDetailPage from "./pages/ProductDetailPage";
 import CheckoutPage from "./pages/CheckoutPage";
+import ProfilePage from "./pages/ProfilePage";
 
 
 
@@ -20,6 +21,7 @@ function AppRoutes() {
 
   return (
     <Routes>
+      <Route path="/profile" element={<ProfilePage />} />
       <Route path="/checkout" element={<CheckoutPage />} />
       <Route path="/product" element={<ProductDetailPage />} />
 <Route path="/product/:id" element={<ProductDetailPage />} />
