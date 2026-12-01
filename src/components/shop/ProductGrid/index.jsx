@@ -62,17 +62,19 @@ export default function ProductGrid({
   }
 
   return (
-    <div className="lg:max-h-[820px] lg:overflow-y-auto lg:p-1.5 lg:pr-3 lg:pb-4 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300 hover:[&::-webkit-scrollbar-thumb]:bg-slate-400">
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
-        {products.map((product) => (
-          <div
-            key={product.id}
-            className="w-full min-w-0 flex justify-center sm:block"
-          >
-            <ProductCard product={product} onAddToCart={onAddToCart} />
-          </div>
-        ))}
-      </div>
+    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
+      {products.map((product) => (
+        <div
+          key={product.id}
+          className="w-full min-w-0 flex justify-center sm:block"
+        >
+          <ProductCard
+            product={product}
+            onAddToCart={onAddToCart}
+            className="!min-w-0 w-full"
+          />
+        </div>
+      ))}
     </div>
   );
 }

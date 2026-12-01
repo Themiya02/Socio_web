@@ -4,6 +4,7 @@ import AuthNavbar from "../../components/layout/AuthNavbar";
 import Footer from "../../components/layout/Footer";
 import Container from "../../components/common/Container";
 import FilterSidebar from "../../components/common/FilterSidebar";
+import Pagination from "../../components/common/Pagination";
 import ShopHeader from "../../components/shop/ShopHeader";
 import ProductGrid from "../../components/shop/ProductGrid";
 import { useFetchData } from "../../hooks/useFetchData";
@@ -16,6 +17,8 @@ const DEFAULT_FILTERS = {
   onSale: false,
   inStockOnly: false,
 };
+
+const ITEMS_PER_PAGE = 6;
 
 export default function ShopPage() {
   const {
@@ -30,9 +33,25 @@ export default function ShopPage() {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("recommended");
+  const [currentPage, setCurrentPage] = useState(1);
 
   const handleAddToCart = () => {
     setCartCount((prev) => prev + 1);
+  };
+
+  const handleFilterChange = (nextFilters) => {
+    setFilters(nextFilters);
+    setCurrentPage(1);
+  };
+
+  const handleSearchChange = (value) => {
+    setSearchQuery(value);
+    setCurrentPage(1);
+  };
+
+  const handleSortChange = (value) => {
+    setSortBy(value);
+    setCurrentPage(1);
   };
 
   const handleRemoveFilter = (key) => {
@@ -40,11 +59,18 @@ export default function ShopPage() {
       ...prev,
       [key]: typeof prev[key] === "boolean" ? false : "",
     }));
+    setCurrentPage(1);
   };
 
   const handleResetFilters = () => {
     setFilters(DEFAULT_FILTERS);
     setSearchQuery("");
+    setCurrentPage(1);
+  };
+
+  const handlePageChange = (page) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const filteredProducts = useMemo(() => {
@@ -80,6 +106,23 @@ export default function ShopPage() {
     return filtered;
   }, [allProducts, filters, searchQuery, sortBy]);
 
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredProducts.length / ITEMS_PER_PAGE)
+  );
+  const safeCurrentPage = Math.min(currentPage, totalPages);
+  const startIndex = (safeCurrentPage - 1) * ITEMS_PER_PAGE;
+  const paginatedProducts = filteredProducts.slice(
+    startIndex,
+    startIndex + ITEMS_PER_PAGE
+  );
+
+  const startItem = filteredProducts.length === 0 ? 0 : startIndex + 1;
+  const endItem = Math.min(
+    startIndex + ITEMS_PER_PAGE,
+    filteredProducts.length
+  );
+
   const pageTitle = filters.category || "Accessories";
 
   return (
@@ -87,13 +130,13 @@ export default function ShopPage() {
       <TopBanner />
       <AuthNavbar cartCount={cartCount} />
 
-      <main className="flex-1 py-6 sm:py-10">
+      <main className="flex-1 py-6 sm:py-10 pb-14">
         <Container>
           <div className="flex flex-col lg:flex-row items-start gap-6 xl:gap-8">
             {/* Reusable Filter Sidebar (Desktop) & Drawer (Mobile) */}
             <FilterSidebar
               filters={filters}
-              onFilterChange={setFilters}
+              onFilterChange={handleFilterChange}
               onReset={handleResetFilters}
               mobileOpen={mobileFiltersOpen}
               onCloseMobile={() => setMobileFiltersOpen(false)}
@@ -104,23 +147,33 @@ export default function ShopPage() {
               <ShopHeader
                 title={pageTitle}
                 totalCount={filteredProducts.length}
+                startItem={startItem}
+                endItem={endItem}
                 filters={filters}
                 searchQuery={searchQuery}
-                onSearchChange={setSearchQuery}
+                onSearchChange={handleSearchChange}
                 sortBy={sortBy}
-                onSortChange={setSortBy}
+                onSortChange={handleSortChange}
                 onRemoveFilter={handleRemoveFilter}
                 onOpenMobileFilters={() => setMobileFiltersOpen(true)}
               />
 
               <ProductGrid
-                products={filteredProducts}
+                products={paginatedProducts}
                 isLoading={isLoading}
                 error={error}
                 onRetry={refetch}
                 onResetFilters={handleResetFilters}
                 onAddToCart={handleAddToCart}
               />
+
+              {!isLoading && !error && (
+                <Pagination
+                  currentPage={safeCurrentPage}
+                  totalPages={totalPages}
+                  onPageChange={handlePageChange}
+                />
+              )}
             </div>
           </div>
         </Container>

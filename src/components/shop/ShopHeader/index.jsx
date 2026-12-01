@@ -3,6 +3,8 @@ import { Search, SlidersHorizontal, X } from "lucide-react";
 export default function ShopHeader({
   title,
   totalCount,
+  startItem = 1,
+  endItem = totalCount,
   filters,
   searchQuery,
   onSearchChange,
@@ -35,9 +37,9 @@ export default function ShopHeader({
             {title}
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            Showing {totalCount > 0 ? `1-${totalCount}` : "0"} of {totalCount}{" "}
-            premium products
-          </p>
+  Showing {totalCount > 0 ? `${startItem}-${endItem}` : "0"} of {totalCount}{" "}
+  premium products
+</p>
         </div>
 
         {/* Search Input + Mobile Filter Trigger */}
