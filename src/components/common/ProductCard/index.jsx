@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Heart, Star, ShoppingBag, ArrowRight } from "lucide-react";
+import { Heart, Star, ShoppingBag } from "lucide-react";
 import Button from "../Button";
 import kokoLogo from "../../../assets/icons/koko-logo.webp";
 
@@ -117,7 +117,7 @@ export default function ProductCard({ product, onAddToCart, className = "" }) {
             className="!text-xs !py-2 !shadow-none"
           >
             <span>BUY NOW</span>
-            <ArrowRight size={14} />
+            
           </Button>
         </div>
       </div>
