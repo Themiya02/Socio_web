@@ -13,6 +13,10 @@ import NotFoundPage from "./pages/NotFoundPage";
 import ProductDetailPage from "./pages/ProductDetailPage";
 import CheckoutPage from "./pages/CheckoutPage";
 import ProfilePage from "./pages/ProfilePage";
+import AdminDashboardPage from "./pages/admin/AdminDashboardPage";
+import AdminProductsPage from "./pages/admin/AdminProductsPage";
+import AdminOrdersPage from "./pages/admin/AdminOrdersPage";
+import AdminCustomersPage from "./pages/admin/AdminCustomersPage";
 
 
 
@@ -21,6 +25,10 @@ function AppRoutes() {
 
   return (
     <Routes>
+      <Route path="/admin" element={<AdminDashboardPage />} />
+<Route path="/admin/products" element={<AdminProductsPage />} />
+<Route path="/admin/orders" element={<AdminOrdersPage />} />
+<Route path="/admin/customers" element={<AdminCustomersPage />} />
       <Route path="/profile" element={<ProfilePage />} />
       <Route path="/checkout" element={<CheckoutPage />} />
       <Route path="/product" element={<ProductDetailPage />} />

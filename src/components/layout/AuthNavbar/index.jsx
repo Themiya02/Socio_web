@@ -9,6 +9,7 @@ import {
   Package,
   LogOut,
   ChevronDown,
+  LayoutDashboard,
 } from "lucide-react";
 import socioLogoBlack from "../../../assets/icons/socio-logo-dark.webp";
 import careSlogan from "../../../assets/icons/Slogen.webp";
@@ -199,6 +200,15 @@ export default function AuthNavbar({
                   <Package size={15} />
                   My Orders
                 </Link>
+
+                <Link
+  to="/admin"
+  onClick={() => setProfileMenuOpen(false)}
+  className="flex items-center gap-2.5 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-blue-600 transition-colors"
+>
+  <LayoutDashboard size={15} />
+  Admin Dashboard
+</Link>
 
                 <div className="my-1 border-t border-slate-100" />
 
