@@ -14,15 +14,16 @@ export default function Pagination({
       aria-label="Pagination"
       className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2"
     >
-      {/* Previous Button */}
+      {/* Previous Button with Arrow */}
       <button
         type="button"
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
         aria-label="Previous page"
-        className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-slate-200 bg-white text-slate-600 hover:border-blue-500 hover:text-blue-600 disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center shadow-2xs transition-colors cursor-pointer"
+        className="h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-blue-500 hover:text-blue-600 disabled:opacity-40 disabled:pointer-events-none inline-flex items-center gap-1 text-xs sm:text-sm font-semibold shadow-2xs transition-colors cursor-pointer"
       >
-        <ChevronLeft size={16} />
+        <ChevronLeft size={15} />
+        <span>Previous</span>
       </button>
 
       {/* Page Number Buttons */}
@@ -45,15 +46,16 @@ export default function Pagination({
         );
       })}
 
-      {/* Next Button */}
+      {/* Next Button with Arrow */}
       <button
         type="button"
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
         aria-label="Next page"
-        className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-slate-200 bg-white text-slate-600 hover:border-blue-500 hover:text-blue-600 disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center shadow-2xs transition-colors cursor-pointer"
+        className="h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-blue-500 hover:text-blue-600 disabled:opacity-40 disabled:pointer-events-none inline-flex items-center gap-1 text-xs sm:text-sm font-semibold shadow-2xs transition-colors cursor-pointer"
       >
-        <ChevronRight size={16} />
+        <span>Next</span>
+        <ChevronRight size={15} />
       </button>
     </nav>
   );

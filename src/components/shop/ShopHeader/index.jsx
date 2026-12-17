@@ -30,16 +30,16 @@ export default function ShopHeader({
 
   return (
     <div className="mb-6 space-y-4">
-      {/* Top Row: Heading + Dark Search Bar */}
+      {/* Top Row: Heading + Clean White Search Bar */}
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
             {title}
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
-  Showing {totalCount > 0 ? `${startItem}-${endItem}` : "0"} of {totalCount}{" "}
-  premium products
-</p>
+            Showing {totalCount > 0 ? `${startItem}-${endItem}` : "0"} of{" "}
+            {totalCount} premium products
+          </p>
         </div>
 
         {/* Search Input + Mobile Filter Trigger */}
@@ -56,21 +56,21 @@ export default function ShopHeader({
           <div className="relative flex-1 sm:w-64 md:w-72">
             <Search
               size={15}
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-300 pointer-events-none"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
             />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Search products..."
-              className="w-full pl-9 pr-8 py-2.5 rounded-xl bg-[#0F172A] text-white placeholder:text-slate-300 text-base sm:text-xs font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+              className="w-full pl-9 pr-8 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 placeholder:text-slate-400 text-base sm:text-xs font-medium shadow-2xs focus:outline-none focus:ring-2 focus:ring-blue-500/25 focus:border-blue-500 transition-colors"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => onSearchChange("")}
                 aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-300 hover:text-white cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
               >
                 <X size={14} />
               </button>
