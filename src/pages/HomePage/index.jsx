@@ -4,7 +4,10 @@ import AuthNavbar from "../../components/layout/AuthNavbar";
 import HeroSection from "../../components/home/HeroSection";
 import TrustBar from "../../components/home/TrustBar";
 import NewArrivals from "../../components/home/NewArrivals";
+import PromoShowcaseCarousel from "../../components/home/PromoShowcaseCarousel";
 import FlashOffers from "../../components/home/FlashOffers";
+import FlashDealCountdown from "../../components/home/FlashDealCountdown";
+import WhySocioBento from "../../components/home/WhySocioBento";
 import TestimonialsSection from "../../components/home/TestimonialsSection";
 import CategorySection from "../../components/home/CategorySection";
 import Footer from "../../components/layout/Footer";
@@ -25,7 +28,10 @@ export default function HomePage() {
         <HeroSection />
         <TrustBar />
         <NewArrivals onAddToCart={handleAddToCart} />
+        <PromoShowcaseCarousel />
         <FlashOffers onAddToCart={handleAddToCart} />
+        <FlashDealCountdown />
+        <WhySocioBento />
         <TestimonialsSection />
         <CategorySection />
       </main>
