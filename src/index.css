@@ -37,3 +37,47 @@
 .animate-marquee:hover {
   animation-play-state: paused;
 }
+
+@keyframes heroSpinEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.86) rotate(-14deg) translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg) translateY(0px);
+  }
+}
+
+@keyframes heroSpinExit {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg) translateY(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.86) rotate(14deg) translateY(-14px);
+  }
+}
+
+@keyframes heroGentleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-hero-enter {
+  animation: heroSpinEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hero-exit {
+  animation: heroSpinExit 0.4s ease-in forwards;
+}
+
+.animate-hero-float {
+  animation: heroGentleFloat 4.2s ease-in-out infinite;
+}

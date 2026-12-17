@@ -1,7 +1,7 @@
 import { useState } from "react";
 import TopBanner from "../../components/layout/TopBanner";
 import AuthNavbar from "../../components/layout/AuthNavbar";
-import HeroSection from "../../components/home/HeroSection";
+import HomeHeroCarousel from "../../components/home/HomeHeroCarousel";
 import TrustBar from "../../components/home/TrustBar";
 import NewArrivals from "../../components/home/NewArrivals";
 import PromoShowcaseCarousel from "../../components/home/PromoShowcaseCarousel";
@@ -25,7 +25,7 @@ export default function HomePage() {
       <AuthNavbar cartCount={cartCount} />
 
       <main className="flex-1">
-        <HeroSection />
+        <HomeHeroCarousel />
         <TrustBar />
         <NewArrivals onAddToCart={handleAddToCart} />
         <PromoShowcaseCarousel />
