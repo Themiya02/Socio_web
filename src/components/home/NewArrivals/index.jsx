@@ -4,6 +4,7 @@ import Container from "../../common/Container";
 import SectionHeader from "../../common/SectionHeader";
 import ProductCard from "../../common/ProductCard";
 import CardSkeleton from "../../common/CardSkeleton";
+import HorizontalCarousel from "../../common/HorizontalCarousel";
 
 export default function NewArrivals({ onAddToCart }) {
   const {
@@ -16,7 +17,7 @@ export default function NewArrivals({ onAddToCart }) {
   return (
     <section id="new-arrivals" className="mt-10 sm:mt-12">
       <Container>
-        <SectionHeader title="New Arrivals" />
+        <SectionHeader title="New Arrivals" viewAllTo="/shop" />
 
         {isLoading && (
           <div className="flex gap-4 sm:gap-5 overflow-x-auto pb-4 no-scrollbar">
@@ -46,7 +47,7 @@ export default function NewArrivals({ onAddToCart }) {
         )}
 
         {!isLoading && !error && products.length > 0 && (
-          <div className="flex gap-4 sm:gap-5 overflow-x-auto pb-4 snap-x snap-mandatory no-scrollbar">
+          <HorizontalCarousel itemCount={products.length}>
             {products.map((product) => (
               <ProductCard
                 key={product.id}
@@ -54,7 +55,7 @@ export default function NewArrivals({ onAddToCart }) {
                 onAddToCart={onAddToCart}
               />
             ))}
-          </div>
+          </HorizontalCarousel>
         )}
       </Container>
     </section>

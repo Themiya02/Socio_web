@@ -4,6 +4,7 @@ import Container from "../../common/Container";
 import SectionHeader from "../../common/SectionHeader";
 import ProductCard from "../../common/ProductCard";
 import CardSkeleton from "../../common/CardSkeleton";
+import HorizontalCarousel from "../../common/HorizontalCarousel";
 
 export default function FlashOffers({ onAddToCart }) {
   const { data: offers, isLoading, error, refetch } = useFetchData(fetchFlashOffers);
@@ -11,7 +12,7 @@ export default function FlashOffers({ onAddToCart }) {
   return (
     <section id="flash-offers" className="mt-10 sm:mt-12">
       <Container>
-        <SectionHeader title="Flash Offers" viewAllHref="#" />
+        <SectionHeader title="Flash Offers" viewAllTo="/shop" />
 
         {isLoading && (
           <div className="flex gap-4 sm:gap-5 overflow-x-auto pb-4 no-scrollbar">
@@ -41,7 +42,7 @@ export default function FlashOffers({ onAddToCart }) {
         )}
 
         {!isLoading && !error && offers.length > 0 && (
-          <div className="flex gap-4 sm:gap-5 overflow-x-auto pb-4 snap-x snap-mandatory no-scrollbar">
+          <HorizontalCarousel itemCount={offers.length}>
             {offers.map((product) => (
               <ProductCard
                 key={product.id}
@@ -49,7 +50,7 @@ export default function FlashOffers({ onAddToCart }) {
                 onAddToCart={onAddToCart}
               />
             ))}
-          </div>
+          </HorizontalCarousel>
         )}
       </Container>
     </section>

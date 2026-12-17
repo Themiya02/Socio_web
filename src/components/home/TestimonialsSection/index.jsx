@@ -4,6 +4,7 @@ import Container from "../../common/Container";
 import SectionHeader from "../../common/SectionHeader";
 import TestimonialCard from "../../common/TestimonialCard";
 import CardSkeleton from "../../common/CardSkeleton";
+import HorizontalCarousel from "../../common/HorizontalCarousel";
 
 export default function TestimonialsSection() {
   const {
@@ -16,7 +17,7 @@ export default function TestimonialsSection() {
   return (
     <section className="mt-10 sm:mt-12">
       <Container>
-        <SectionHeader title="What Our Customer Says" />
+        <SectionHeader title="What Our Customer Says" viewAllTo="/about" />
 
         {isLoading && (
           <div className="flex gap-4 sm:gap-5 overflow-x-auto pb-4 no-scrollbar">
@@ -46,11 +47,11 @@ export default function TestimonialsSection() {
         )}
 
         {!isLoading && !error && testimonials.length > 0 && (
-          <div className="flex gap-4 sm:gap-5 overflow-x-auto pb-4 snap-x snap-mandatory no-scrollbar">
+          <HorizontalCarousel itemCount={testimonials.length}>
             {testimonials.map((item) => (
               <TestimonialCard key={item.id} testimonial={item} />
             ))}
-          </div>
+          </HorizontalCarousel>
         )}
       </Container>
     </section>
