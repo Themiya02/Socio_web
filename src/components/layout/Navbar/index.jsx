@@ -1,27 +1,35 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Search, ShoppingCart, Menu, X } from "lucide-react";
 import socioLogoBlack from "../../../assets/icons/socio-logo-dark.webp";
 import careSlogan from "../../../assets/icons/Slogen.webp";
 import Button from "../../common/Button";
 import Container from "../../common/Container";
+import CategoryDropdown from "../CategoryDropdown";
 
 export default function Navbar({ cartCount = 3 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const navigate = useNavigate();
+  const location = useLocation();
 
-  const navLinks = [
-    { label: "Home", href: "#top" },
-    { label: "Shop", href: "#flash-offers" },
-    { label: "Features", href: "#trust-features" },
-    { label: "Support", href: "#footer" },
-  ];
+  const handleLinkNav = (path) => {
+    setMobileMenuOpen(false);
+    navigate(path);
+    window.scrollTo(0, 0);
+  };
+
+  const linkStyle = (path) =>
+    `whitespace-nowrap transition-colors cursor-pointer ${
+      location.pathname === path
+        ? "text-blue-600 font-semibold"
+        : "hover:text-blue-600"
+    }`;
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_10px_rgba(15,23,42,0.06)]">
       <Container className="relative h-16 sm:h-[70px] flex items-center justify-between gap-4">
-        {/* Brand Logo Group: Public Icon + Black Wordmark + Slogan */}
+        {/* Brand Logo Group */}
         <Link to="/" className="shrink-0 flex items-center gap-2.5">
           <img
             src="/Icon.webp"
@@ -43,21 +51,45 @@ export default function Navbar({ cartCount = 3 }) {
         </Link>
 
         {/* Center Navigation Links */}
-        <nav className="hidden md:flex items-center gap-6 lg:gap-9 text-sm font-medium text-slate-700">
-          {navLinks.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              className="hover:text-blue-600 transition-colors"
-            >
-              {item.label}
-            </a>
-          ))}
+        <nav className="hidden md:flex items-center gap-4 lg:gap-7 text-sm font-medium text-slate-700">
+          <Link
+            to="/"
+            onClick={() => window.scrollTo(0, 0)}
+            className={linkStyle("/")}
+          >
+            Home
+          </Link>
+
+          <Link
+            to="/shop"
+            onClick={() => window.scrollTo(0, 0)}
+            className={linkStyle("/shop")}
+          >
+            Shop
+          </Link>
+
+          <CategoryDropdown />
+
+          <Link
+            to="/about"
+            onClick={() => window.scrollTo(0, 0)}
+            className={linkStyle("/about")}
+          >
+            About Us
+          </Link>
+
+          <Link
+            to="/contact"
+            onClick={() => window.scrollTo(0, 0)}
+            className={linkStyle("/contact")}
+          >
+            Contact Us
+          </Link>
         </nav>
 
         {/* Right Controls: Search + Cart + Log In */}
         <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
-          <div className="hidden lg:flex items-center relative w-44 xl:w-60">
+          <div className="hidden lg:flex items-center relative w-44 xl:w-56">
             <input
               type="text"
               value={searchQuery}
@@ -115,7 +147,7 @@ export default function Navbar({ cartCount = 3 }) {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search for products"
-              className="w-full pl-3.5 pr-9 py-2 text-sm rounded-lg border border-slate-200 bg-slate-50 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-blue-500"
+              className="w-full pl-3.5 pr-9 py-2 text-base sm:text-sm rounded-lg border border-slate-200 bg-slate-50 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-blue-500"
             />
             <Search
               size={16}
@@ -123,17 +155,43 @@ export default function Navbar({ cartCount = 3 }) {
             />
           </div>
 
-          <nav className="flex flex-col gap-2">
-            {navLinks.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-1.5 text-sm font-medium text-slate-700 hover:text-blue-600"
-              >
-                {item.label}
-              </a>
-            ))}
+          <nav className="flex flex-col gap-2 items-start">
+            <button
+              type="button"
+              onClick={() => handleLinkNav("/")}
+              className="py-1.5 text-sm font-medium text-slate-700 hover:text-blue-600 cursor-pointer"
+            >
+              Home
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleLinkNav("/shop")}
+              className="py-1.5 text-sm font-medium text-slate-700 hover:text-blue-600 cursor-pointer"
+            >
+              Shop
+            </button>
+
+            <CategoryDropdown
+              mobile
+              onNavigate={() => setMobileMenuOpen(false)}
+            />
+
+            <button
+              type="button"
+              onClick={() => handleLinkNav("/about")}
+              className="py-1.5 text-sm font-medium text-slate-700 hover:text-blue-600 cursor-pointer"
+            >
+              About Us
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleLinkNav("/contact")}
+              className="py-1.5 text-sm font-medium text-slate-700 hover:text-blue-600 cursor-pointer"
+            >
+              Contact Us
+            </button>
           </nav>
 
           <div className="pt-2 sm:hidden">

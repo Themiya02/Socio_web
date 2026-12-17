@@ -1,4 +1,5 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import TopBanner from "../../components/layout/TopBanner";
 import AuthNavbar from "../../components/layout/AuthNavbar";
 import Footer from "../../components/layout/Footer";
@@ -28,12 +29,23 @@ export default function ShopPage() {
     refetch,
   } = useFetchData(fetchShopProducts);
 
+  const [searchParams, setSearchParams] = useSearchParams();
+  const urlCategory = searchParams.get("category") || "";
+
   const [cartCount, setCartCount] = useState(3);
-  const [filters, setFilters] = useState(DEFAULT_FILTERS);
+  const [filters, setFilters] = useState({
+    ...DEFAULT_FILTERS,
+    category: urlCategory,
+  });
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("recommended");
   const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => {
+    setFilters((prev) => ({ ...prev, category: urlCategory }));
+    setCurrentPage(1);
+  }, [urlCategory]);
 
   const handleAddToCart = () => {
     setCartCount((prev) => prev + 1);
@@ -42,6 +54,11 @@ export default function ShopPage() {
   const handleFilterChange = (nextFilters) => {
     setFilters(nextFilters);
     setCurrentPage(1);
+    if (nextFilters.category) {
+      setSearchParams({ category: nextFilters.category });
+    } else if (urlCategory) {
+      setSearchParams({});
+    }
   };
 
   const handleSearchChange = (value) => {
@@ -59,12 +76,16 @@ export default function ShopPage() {
       ...prev,
       [key]: typeof prev[key] === "boolean" ? false : "",
     }));
+    if (key === "category" && urlCategory) {
+      setSearchParams({});
+    }
     setCurrentPage(1);
   };
 
   const handleResetFilters = () => {
     setFilters(DEFAULT_FILTERS);
     setSearchQuery("");
+    setSearchParams({});
     setCurrentPage(1);
   };
 

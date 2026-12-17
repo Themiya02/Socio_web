@@ -7,14 +7,15 @@ import {
   X,
   User,
   Package,
+  LayoutDashboard,
   LogOut,
   ChevronDown,
-  LayoutDashboard,
 } from "lucide-react";
 import socioLogoBlack from "../../../assets/icons/socio-logo-dark.webp";
 import careSlogan from "../../../assets/icons/Slogen.webp";
 import defaultAvatar from "../../../assets/images/avatar-kasun.webp";
 import Container from "../../common/Container";
+import CategoryDropdown from "../CategoryDropdown";
 
 export default function AuthNavbar({
   cartCount = 3,
@@ -31,14 +32,6 @@ export default function AuthNavbar({
   const navigate = useNavigate();
   const location = useLocation();
 
-  const navLinks = [
-  { label: "Home", path: "/home", sectionId: "top" },
-  { label: "Shop", path: "/shop", sectionId: null },
-  { label: "Features", path: "/home", sectionId: "trust-features" },
-  { label: "Support", path: null, sectionId: "footer" },
-];
-
-  // Close user profile dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (
@@ -53,24 +46,11 @@ export default function AuthNavbar({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const handleNavClick = (item) => {
-  setMobileMenuOpen(false);
-
-  if (!item.sectionId && item.path) {
-    navigate(item.path);
-    return;
-  }
-
-  if (!item.path || location.pathname === item.path) {
-    const target = document.getElementById(item.sectionId);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth" });
-    }
-    return;
-  }
-
-  navigate(item.path);
-};
+  const handleLinkNav = (path) => {
+    setMobileMenuOpen(false);
+    navigate(path);
+    window.scrollTo(0, 0);
+  };
 
   const handleLogout = () => {
     setProfileMenuOpen(false);
@@ -79,12 +59,22 @@ export default function AuthNavbar({
   };
 
   const isCartPage = location.pathname === "/cart";
+  const linkStyle = (path) =>
+    `whitespace-nowrap transition-colors cursor-pointer ${
+      location.pathname === path
+        ? "text-blue-600 font-semibold"
+        : "hover:text-blue-600"
+    }`;
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_10px_rgba(15,23,42,0.06)]">
       <Container className="relative h-16 sm:h-[70px] flex items-center justify-between gap-4">
-        {/* Brand Logo Group: Public Icon + Black Wordmark + Slogan */}
-        <Link to="/home" className="shrink-0 flex items-center gap-2.5">
+        {/* Brand Logo Group */}
+        <Link
+          to="/home"
+          onClick={() => window.scrollTo(0, 0)}
+          className="shrink-0 flex items-center gap-2.5"
+        >
           <img
             src="/Icon.webp"
             alt="Socio Icon"
@@ -105,22 +95,45 @@ export default function AuthNavbar({
         </Link>
 
         {/* Center Navigation Links */}
-        <nav className="hidden md:flex items-center gap-6 lg:gap-9 text-sm font-medium text-slate-700">
-          {navLinks.map((item) => (
-            <button
-              key={item.label}
-              type="button"
-              onClick={() => handleNavClick(item)}
-              className="hover:text-blue-600 transition-colors cursor-pointer"
-            >
-              {item.label}
-            </button>
-          ))}
+        <nav className="hidden md:flex items-center gap-4 lg:gap-7 text-sm font-medium text-slate-700">
+          <Link
+            to="/home"
+            onClick={() => window.scrollTo(0, 0)}
+            className={linkStyle("/home")}
+          >
+            Home
+          </Link>
+
+          <Link
+            to="/shop"
+            onClick={() => window.scrollTo(0, 0)}
+            className={linkStyle("/shop")}
+          >
+            Shop
+          </Link>
+
+          <CategoryDropdown />
+
+          <Link
+            to="/about"
+            onClick={() => window.scrollTo(0, 0)}
+            className={linkStyle("/about")}
+          >
+            About Us
+          </Link>
+
+          <Link
+            to="/contact"
+            onClick={() => window.scrollTo(0, 0)}
+            className={linkStyle("/contact")}
+          >
+            Contact Us
+          </Link>
         </nav>
 
         {/* Right Controls: Search + Cart + User Avatar */}
         <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
-          <div className="hidden lg:flex items-center relative w-44 xl:w-60">
+          <div className="hidden lg:flex items-center relative w-44 xl:w-56">
             <input
               type="text"
               value={searchQuery}
@@ -193,7 +206,7 @@ export default function AuthNavbar({
                 </Link>
 
                 <Link
-                  to="/orders"
+                  to="/profile"
                   onClick={() => setProfileMenuOpen(false)}
                   className="flex items-center gap-2.5 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-blue-600 transition-colors"
                 >
@@ -202,13 +215,13 @@ export default function AuthNavbar({
                 </Link>
 
                 <Link
-  to="/admin"
-  onClick={() => setProfileMenuOpen(false)}
-  className="flex items-center gap-2.5 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-blue-600 transition-colors"
->
-  <LayoutDashboard size={15} />
-  Admin Dashboard
-</Link>
+                  to="/admin"
+                  onClick={() => setProfileMenuOpen(false)}
+                  className="flex items-center gap-2.5 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-blue-600 transition-colors"
+                >
+                  <LayoutDashboard size={15} />
+                  Admin Dashboard
+                </Link>
 
                 <div className="my-1 border-t border-slate-100" />
 
@@ -244,7 +257,7 @@ export default function AuthNavbar({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search for products"
-              className="w-full pl-3.5 pr-9 py-2 text-sm rounded-lg border border-slate-200 bg-slate-50 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-blue-500"
+              className="w-full pl-3.5 pr-9 py-2 text-base sm:text-sm rounded-lg border border-slate-200 bg-slate-50 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-blue-500"
             />
             <Search
               size={16}
@@ -253,20 +266,42 @@ export default function AuthNavbar({
           </div>
 
           <nav className="flex flex-col gap-2 items-start">
-            {navLinks.map((item) => (
-              <button
-                key={item.label}
-                type="button"
-                onClick={() => handleNavClick(item)}
-                className={`transition-colors cursor-pointer ${
-  item.path && location.pathname === item.path && (!item.sectionId || item.sectionId === "top")
-    ? "text-blue-600 font-semibold"
-    : "hover:text-blue-600"
-}`}
-              >
-                {item.label}
-              </button>
-            ))}
+            <button
+              type="button"
+              onClick={() => handleLinkNav("/home")}
+              className="py-1.5 text-sm font-medium text-slate-700 hover:text-blue-600 cursor-pointer"
+            >
+              Home
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleLinkNav("/shop")}
+              className="py-1.5 text-sm font-medium text-slate-700 hover:text-blue-600 cursor-pointer"
+            >
+              Shop
+            </button>
+
+            <CategoryDropdown
+              mobile
+              onNavigate={() => setMobileMenuOpen(false)}
+            />
+
+            <button
+              type="button"
+              onClick={() => handleLinkNav("/about")}
+              className="py-1.5 text-sm font-medium text-slate-700 hover:text-blue-600 cursor-pointer"
+            >
+              About Us
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleLinkNav("/contact")}
+              className="py-1.5 text-sm font-medium text-slate-700 hover:text-blue-600 cursor-pointer"
+            >
+              Contact Us
+            </button>
           </nav>
         </div>
       )}
