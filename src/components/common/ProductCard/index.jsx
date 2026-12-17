@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Heart, Star, ShoppingBag } from "lucide-react";
 import Button from "../Button";
+import LazyImage from "../LazyImage";
 import kokoLogo from "../../../assets/icons/koko-logo.webp";
 
 export default function ProductCard({ product, onAddToCart, className = "" }) {
@@ -40,7 +41,7 @@ export default function ProductCard({ product, onAddToCart, className = "" }) {
           to={productPath}
           className="w-full h-full flex items-center justify-center"
         >
-          <img
+          <LazyImage
             src={product.image}
             alt={product.title}
             className="max-h-32 w-auto object-contain hover:scale-105 transition-transform duration-300"
@@ -91,7 +92,7 @@ export default function ProductCard({ product, onAddToCart, className = "" }) {
               Rs. {product.installment}
             </strong>
             <span>with</span>
-            <img
+            <LazyImage
               src={kokoLogo}
               alt="KOKO"
               className="h-3.5 w-auto object-contain"
@@ -117,7 +118,6 @@ export default function ProductCard({ product, onAddToCart, className = "" }) {
             className="!text-xs !py-2 !shadow-none"
           >
             <span>BUY NOW</span>
-            
           </Button>
         </div>
       </div>

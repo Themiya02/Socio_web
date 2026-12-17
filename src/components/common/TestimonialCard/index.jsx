@@ -1,4 +1,5 @@
 import { Quote, Star, ShoppingBag, BadgeCheck } from "lucide-react";
+import LazyImage from "../LazyImage";
 
 export default function TestimonialCard({ testimonial }) {
   return (
@@ -7,7 +8,7 @@ export default function TestimonialCard({ testimonial }) {
         {/* Top Row: Reviewer Profile & Quote Icon */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <img
+            <LazyImage
               src={testimonial.avatar}
               alt={testimonial.name}
               className="w-10 h-10 rounded-full object-cover border border-slate-200 shrink-0"

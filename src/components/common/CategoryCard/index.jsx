@@ -1,9 +1,12 @@
+import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import LazyImage from "../LazyImage";
 
 export default function CategoryCard({ category }) {
   return (
-    <a
-      href="#"
+    <Link
+      to="/shop"
+      onClick={() => window.scrollTo(0, 0)}
       className={`${category.bgClass} rounded-2xl p-5 sm:p-6 flex items-center justify-between gap-4 hover:shadow-md transition-all group overflow-hidden`}
     >
       <div>
@@ -18,11 +21,11 @@ export default function CategoryCard({ category }) {
         </span>
       </div>
 
-      <img
+      <LazyImage
         src={category.image}
         alt={category.title}
         className="h-20 sm:h-24 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
       />
-    </a>
+    </Link>
   );
 }

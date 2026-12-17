@@ -33,6 +33,8 @@ export default function OurServices() {
               <img
                 src={heroImg}
                 alt="Global Innovation"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-[11px] font-medium backdrop-blur-xs">
@@ -75,6 +77,8 @@ export default function OurServices() {
               <img
                 src={accessoriesImg}
                 alt="Island-Wide Delivery"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-contain p-4 bg-gradient-to-br from-slate-100 to-blue-50"
               />
               <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-[11px] font-medium backdrop-blur-xs">
